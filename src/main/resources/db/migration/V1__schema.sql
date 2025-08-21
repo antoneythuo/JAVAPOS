@@ -1,0 +1,46 @@
+-- Users
+CREATE TABLE IF NOT EXISTS users (
+	id BIGSERIAL PRIMARY KEY,
+	username VARCHAR(100) NOT NULL UNIQUE,
+	password VARCHAR(255) NOT NULL,
+	role VARCHAR(20) NOT NULL,
+	enabled BOOLEAN NOT NULL
+);
+
+-- Products
+CREATE TABLE IF NOT EXISTS products (
+	id BIGSERIAL PRIMARY KEY,
+	name VARCHAR(100) NOT NULL UNIQUE,
+	sku VARCHAR(64) NOT NULL UNIQUE,
+	price NUMERIC(15,2) NOT NULL,
+	created_at TIMESTAMPTZ NOT NULL,
+	updated_at TIMESTAMPTZ NOT NULL
+);
+
+-- Inventory
+CREATE TABLE IF NOT EXISTS inventory_items (
+	id BIGSERIAL PRIMARY KEY,
+	product_id BIGINT NOT NULL UNIQUE REFERENCES products(id) ON DELETE CASCADE,
+	quantity INTEGER NOT NULL,
+	low_stock_threshold INTEGER NOT NULL
+);
+
+-- Sales
+CREATE TABLE IF NOT EXISTS sales (
+	id BIGSERIAL PRIMARY KEY,
+	sale_time TIMESTAMPTZ NOT NULL,
+	total NUMERIC(15,2) NOT NULL,
+	cashier_id BIGINT NULL REFERENCES users(id)
+);
+
+-- Sale Items
+CREATE TABLE IF NOT EXISTS sale_items (
+	id BIGSERIAL PRIMARY KEY,
+	sale_id BIGINT NOT NULL REFERENCES sales(id) ON DELETE CASCADE,
+	product_id BIGINT NOT NULL REFERENCES products(id),
+	quantity INTEGER NOT NULL,
+	unit_price NUMERIC(15,2) NOT NULL,
+	subtotal NUMERIC(15,2) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_sales_time ON sales(sale_time); 
