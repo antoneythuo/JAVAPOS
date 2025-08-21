@@ -1,4 +1,4 @@
-# Smart POS System
+# Smart POS System by Antoney Thuo 
 
 A comprehensive Point of Sale (POS) system built with Spring Boot, featuring product management, inventory tracking, sales processing, and reporting capabilities.
 
@@ -220,7 +220,7 @@ src/
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+.
 
 ## 🆘 Support
 
